@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Interactive Minimum Spanning Tree Visualizer — build graphs and watch Prim's and Kruskal's algorithms step-by-step." />
+  <title>MST Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ── Weight Input Overlay ── -->
+  <div id="weight-overlay" class="overlay hidden">
+    <div class="dialog">
+      <h3>Edge Weight</h3>
+      <input id="weight-input" type="number" min="1" placeholder="Enter weight" autocomplete="off" />
+      <div class="dialog-actions">
+        <button id="weight-ok" class="btn btn-accent">Add Edge</button>
+        <button id="weight-cancel" class="btn btn-ghost">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Edit Weight Overlay ── -->
+  <div id="edit-weight-overlay" class="overlay hidden">
+    <div class="dialog">
+      <h3>Edit Edge Weight</h3>
+      <input id="edit-weight-input" type="number" min="1" placeholder="New weight" autocomplete="off" />
+      <div class="dialog-actions">
+        <button id="edit-weight-ok" class="btn btn-accent">Update</button>
+        <button id="edit-weight-cancel" class="btn btn-ghost">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ APP SHELL ══════════════ -->
+  <div class="app">
+
+    <!-- ── Top Bar ── -->
+    <header class="top-bar">
+      <h1 class="logo">⬡ MST Visualizer</h1>
+      <p class="hint" id="hint-text">Click canvas to add nodes · Drag between nodes to create edges · Right-click to
+        delete</p>
+    </header>
+
+    <!-- ── Main Content: Canvas + Panel ── -->
+    <div class="main-content">
+
+      <!-- Canvas wrapper -->
+      <div class="canvas-wrapper" id="canvas-wrapper">
+        <canvas id="graph-canvas"></canvas>
+      </div>
+
+      <!-- ── Side Panel ── -->
+      <aside class="panel" id="side-panel">
+
+        <section class="panel-section">
+          <h2 class="panel-title">Algorithm</h2>
+          <div class="info-grid">
+            <span class="label">Running</span>
+            <span class="value" id="algo-name">—</span>
+            <span class="label">Status</span>
+            <span class="value" id="algo-status">Idle</span>
+            <span class="label">Step</span>
+            <span class="value" id="step-num">—</span>
+            <span class="label">Edge</span>
+            <span class="value" id="sel-edge">—</span>
+            <span class="label">Weight</span>
+            <span class="value" id="sel-weight">—</span>
+            <span class="label">Total Cost</span>
+            <span class="value highlight" id="total-cost">0</span>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2 class="panel-title">Complexity</h2>
+          <div class="complexity-card">
+            <h3>Prim's Algorithm</h3>
+            <div class="info-grid">
+              <span class="label">Time</span>
+              <span class="value mono">O(E log V)</span>
+              <span class="label">Space</span>
+              <span class="value mono">O(V + E)</span>
+            </div>
+          </div>
+          <div class="complexity-card">
+            <h3>Kruskal's Algorithm</h3>
+            <div class="info-grid">
+              <span class="label">Time</span>
+              <span class="value mono">O(E log E)</span>
+              <span class="label">Space</span>
+              <span class="value mono">O(V)</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2 class="panel-title">Graph</h2>
+          <div class="info-grid">
+            <span class="label">Nodes</span>
+            <span class="value" id="node-count">0</span>
+            <span class="label">Edges</span>
+            <span class="value" id="edge-count">0</span>
+          </div>
+        </section>
+
+        <section class="panel-section steps-log-section">
+          <h2 class="panel-title">Steps Log</h2>
+          <ul id="steps-list" class="steps-list"></ul>
+        </section>
+      </aside>
+    </div>
+
+    <!-- ── Bottom Toolbar (always visible) ── -->
+    <footer class="toolbar">
+
+      <!-- Left: Graph controls -->
+      <div class="toolbar-group">
+        <button id="btn-prim" class="btn btn-primary" title="Run Prim's Algorithm">▶ Prim's</button>
+        <button id="btn-kruskal" class="btn btn-secondary" title="Run Kruskal's Algorithm">▶ Kruskal's</button>
+        <div class="toolbar-sep"></div>
+        <button id="btn-random" class="btn btn-outline" title="Generate Random Graph">⬡ Random</button>
+        <button id="btn-clear-mst" class="btn btn-outline" title="Clear MST Highlight">✦ Clear MST</button>
+        <button id="btn-reset" class="btn btn-danger" title="Reset entire graph">⟳ Reset</button>
+      </div>
+
+      <!-- Center: Playback controls -->
+      <div class="toolbar-group playback-controls" id="playback-controls">
+        <button id="btn-prev" class="btn btn-icon" title="Previous Step" disabled>⏮</button>
+        <button id="btn-play-pause" class="btn btn-icon btn-play" title="Play / Pause" disabled>⏸</button>
+        <button id="btn-next" class="btn btn-icon" title="Next Step" disabled>⏭</button>
+        <div class="speed-control">
+          <label for="speed-slider" class="speed-label">Speed</label>
+          <input id="speed-slider" type="range" min="100" max="2000" value="800" step="100" />
+          <span class="speed-value" id="speed-value">0.8s</span>
+        </div>
+      </div>
+
+    </footer>
+  </div>
+
+  <script src="graph.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
